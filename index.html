@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruly Afandi – Piping Engineer Portfolio</title>
+<meta name="description" content="Portfolio of Ruly Afandi, a fresh graduate piping engineer from PPNS Surabaya. Piping design, stress analysis with Caesar II, P&ID and drawing review for EPC projects.">
+<meta property="og:title" content="Ruly Afandi – Piping Engineer Portfolio">
+<meta property="og:description" content="Piping design, stress analysis, and drawing review for EPC projects.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2f5aa5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f5aa5'/%3E%3Cpath d='M4 22h10l6-8h8' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f5; --paper-2:#e3e8ef; --ink:#0e1b33; --ink-soft:#43506a;
+  --blue:#2f5aa5; --steel:#93a4bf; --line:#c6cfdd; --marker:#f5b800;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:4px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin-bottom:1.1rem;max-width:20ch}
+h3{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1rem;max-width:68ch}
+.small{font-size:.92rem;color:var(--ink-soft)}
+
+/* rail: the pipe that runs down the page */
+.rail{display:none}
+@media (min-width:960px){
+  .rw{padding-left:64px}
+  .rail{display:block;position:absolute;left:10px;top:0;bottom:0;width:6px;background:var(--paper-2);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .rail-fill{position:absolute;left:0;right:0;top:0;height:0;background:var(--blue)}
+  .sec::before{content:"";position:absolute;left:-62px;top:.55rem;width:22px;height:22px;border-radius:50%;background:var(--paper);border:3px solid var(--steel);transition:background .3s,border-color .3s}
+  .sec.on::before{background:var(--marker);border-color:var(--blue)}
+}
+.rw{position:relative}
+.sec{position:relative;padding:5.5rem 0 1rem}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--ink)}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--marker);text-decoration-thickness:3px}
+
+/* hero */
+.hero{display:grid;gap:40px;padding:3rem 0 0;align-items:end}
+@media (min-width:860px){.hero{grid-template-columns:1.25fr .75fr;padding-top:4.5rem}}
+.hero h1{font-size:clamp(3.4rem,10vw,7.4rem);font-weight:800;letter-spacing:-.045em;line-height:.92;margin-bottom:1.6rem}
+.hero .lead{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.45;max-width:30ch;margin-bottom:1.8rem;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.2rem;border-radius:var(--r);font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);transition:background .15s,color .15s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--marker);border-color:var(--ink);color:var(--ink)}
+.portrait{margin:0;max-width:380px;justify-self:end;width:100%}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 72%;border-radius:var(--r);background:var(--paper-2)}
+.portrait figcaption{font-size:.9rem;color:var(--ink-soft);margin-top:.5rem}
+.pipe{margin:2.5rem 0 0;width:100%;height:auto;overflow:visible}
+.pipe .wall{fill:none;stroke:var(--ink);stroke-width:16;stroke-linejoin:miter}
+.pipe .bore{fill:none;stroke:var(--paper);stroke-width:10;stroke-linejoin:miter}
+.pipe .flange{stroke:var(--ink);stroke-width:5;opacity:0}
+.pipe .dash{stroke-dasharray:1;stroke-dashoffset:1;animation:run 2.2s .2s cubic-bezier(.5,0,.2,1) forwards}
+.pipe .flange{animation:fade .4s 2.1s forwards}
+@keyframes run{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pipe .dash{animation:none;stroke-dashoffset:0}
+  .pipe .flange{animation:none;opacity:1}
+}
+
+/* about */
+.about{display:grid;gap:2rem}
+@media (min-width:860px){.about{grid-template-columns:1.2fr .8fr;gap:56px}}
+.facts{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--ink-soft)}
+.facts span:last-child{font-weight:600;text-align:right}
+
+/* competencies */
+.tabs{display:grid;gap:20px}
+@media (min-width:900px){.tabs{grid-template-columns:230px 1fr;gap:28px}}
+.tablist{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+@media (min-width:900px){.tablist{flex-direction:column;overflow:visible}}
+.tab{font:600 1rem var(--body);text-align:left;padding:.8rem 1rem;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:var(--r);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:clamp(1.25rem,3vw,2.2rem)}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.8rem;margin-bottom:.8rem}
+.panel p{color:#d5dcea}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0 1.5rem;padding:0;list-style:none}
+.acts li{border:1px solid var(--steel);border-radius:999px;padding:.25rem .8rem;font-size:.92rem;color:#e8edf6}
+.shots{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.shot{margin:0;background:#fff;border-radius:var(--r);overflow:hidden}
+.shot button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.shot img{width:100%;height:190px;object-fit:contain}
+.shot figcaption{padding:.45rem .7rem;font-size:.85rem;color:var(--ink-soft);background:#f6f8fb}
+
+/* experience */
+.job{display:grid;gap:1.2rem;padding:2rem 0;border-top:2px solid var(--ink)}
+@media (min-width:860px){.job{grid-template-columns:260px 1fr;gap:40px}}
+.job .meta h3{margin-bottom:.3rem}
+.job .meta p{margin:0 0 .3rem;color:var(--ink-soft);font-size:.98rem}
+.job ul{margin:0 0 1.2rem;padding-left:1.15rem;max-width:72ch}
+.job li{margin-bottom:.45rem}
+.job .shots{margin-top:1rem}
+.job .shot img{height:150px}
+.minor{display:grid;gap:1rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+@media (min-width:860px){.minor{grid-template-columns:1fr 1fr;gap:40px}}
+.minor h3{font-size:1.1rem}
+.minor p{font-size:.97rem}
+
+/* lists */
+.cols{display:grid;gap:2.5rem}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr;gap:56px}}
+dl.rows{margin:0;border-top:2px solid var(--ink)}
+dl.rows div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:.8rem 0;border-bottom:1px solid var(--line)}
+dl.rows dt{color:var(--ink-soft)}
+dl.rows dd{margin:0;font-weight:500}
+.contact a.big{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4.2vw,2.8rem);letter-spacing:-.03em;color:var(--ink);word-break:break-all}
+.contact a.big:hover{background:var(--marker)}
+footer{padding:4rem 0 3rem;color:var(--ink-soft);font-size:.92rem}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+dialog::backdrop{background:rgba(14,27,51,.86)}
+dialog .frame{background:#fff;border-radius:var(--r);overflow:hidden}
+dialog img{width:100%;max-height:80vh;object-fit:contain;background:#fff}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:.7rem 1rem;background:var(--paper)}
+dialog .bar button{font:600 1rem var(--body);padding:.5rem 1rem;border:2px solid var(--ink);background:transparent;border-radius:var(--r);cursor:pointer}
+dialog .bar button:hover{background:var(--marker)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Ruly Afandi</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#more">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <h1>Ruly Afandi</h1>
+        <p class="lead">Piping engineer, fresh graduate. I model piping in 3D, check it against the P&amp;ID, and test it with stress analysis.</p>
+        <div class="btns">
+          <a class="btn solid" href="assets/Ruly_Afandi-CV.pdf" download>Download CV</a>
+          <a class="btn" href="mailto:rulyafandi312@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/ruly-afandi" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/ruly-site.jpg" alt="Ruly Afandi in a white coverall and hard hat on a plant site, with process towers behind him" width="1000" height="1333">
+      </figure>
+    </section>
+
+    <svg class="pipe" viewBox="0 0 1100 120" role="img" aria-label="Decorative isometric pipe run">
+      <g>
+        <path class="wall dash" pathLength="1" d="M0 98 H210 L270 63.4 H470 L530 98 H700 V36 H900 L960 1.4 H1100"/>
+        <path class="bore dash" pathLength="1" d="M0 98 H210 L270 63.4 H470 L530 98 H700 V36 H900 L960 1.4 H1100"/>
+        <line class="flange" x1="210" y1="82" x2="210" y2="114"/>
+        <line class="flange" x1="530" y1="82" x2="530" y2="114"/>
+        <line class="flange" x1="700" y1="20" x2="700" y2="52"/>
+        <line class="flange" x1="900" y1="20" x2="900" y2="52"/>
+      </g>
+    </svg>
+
+    <div class="rw">
+      <div class="rail" aria-hidden="true"><div class="rail-fill" id="railFill"></div></div>
+
+      <section class="sec" id="about">
+        <h2>Fresh out of PPNS, already on EPC projects</h2>
+        <div class="about">
+          <div>
+            <p>I graduated in Piping Engineering from Shipbuilding Institute of Polytechnic Surabaya (PPNS) with a GPA of 3.36/4.00. Two internships at EPC companies gave me hands-on work in 3D plant modeling, drawing review, P&amp;ID review, and pipe stress analysis.</p>
+            <p>My thesis studied heat transfer in an Intermediate Fluid Vaporizer for LNG regasification. I am looking for a Piping Engineer role in an EPC or engineering consultant company, where I can keep learning from real project work.</p>
+          </div>
+          <ul class="facts" aria-label="Quick facts">
+            <li><span>Education</span><span>Diploma, Piping Engineering, PPNS</span></li>
+            <li><span>Graduated</span><span>October 2026</span></li>
+            <li><span>Certificate</span><span>Pipeline Inspector, BNSP 2026</span></li>
+            <li><span>Languages</span><span>Indonesian, English (intermediate)</span></li>
+            <li><span>Based in</span><span>Surabaya, East Java</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="work">
+        <h2>Five areas of piping I work in</h2>
+        <p>Pick an area to see what I do in it and the work behind it. Select any image to enlarge it.</p>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="Piping disciplines">
+            <button class="tab" role="tab" id="t-stress" aria-controls="p-stress" aria-selected="true">Stress analysis</button>
+            <button class="tab" role="tab" id="t-design" aria-controls="p-design" aria-selected="false" tabindex="-1">Design</button>
+            <button class="tab" role="tab" id="t-material" aria-controls="p-material" aria-selected="false" tabindex="-1">Material</button>
+            <button class="tab" role="tab" id="t-inspection" aria-controls="p-inspection" aria-selected="false" tabindex="-1">Inspection</button>
+            <button class="tab" role="tab" id="t-management" aria-controls="p-management" aria-selected="false" tabindex="-1">Management</button>
+          </div>
+          <div>
+            <div class="panel" role="tabpanel" id="p-stress" aria-labelledby="t-stress">
+              <h3>Piping stress analysis</h3>
+              <p>I evaluate the structural integrity and flexibility of piping systems under different operating conditions. That means building stress models, defining load cases, reading the results, and checking flexibility against the applicable piping code.</p>
+              <ul class="acts">
+                <li>Stress modeling</li><li>Sustained load</li><li>Thermal expansion</li><li>Occasional load</li><li>Pipe support evaluation</li><li>Nozzle load</li><li>Stress ratio</li><li>Code review (ASME B31.3)</li>
+              </ul>
+              <div class="shots">
+                <figure class="shot"><button type="button" data-zoom="assets/stress-model.jpg" data-alt="Caesar II model of a piping run with its stress results"><img src="assets/stress-model.jpg" alt="Caesar II model of a piping run" loading="lazy"></button><figcaption>Caesar II model</figcaption></figure>
+                <figure class="shot"><button type="button" data-zoom="assets/stress-report.jpg" data-alt="Caesar II piping model next to a stress results table"><img src="assets/stress-report.jpg" alt="Caesar II model beside a stress results table" loading="lazy"></button><figcaption>Model and stress results</figcaption></figure>
+                <figure class="shot"><button type="button" data-zoom="assets/stress-table.jpg" data-alt="Piping stress model with a load table"><img src="assets/stress-table.jpg" alt="Stress model with a load table" loading="lazy"></button><figcaption>Support load data</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="panel" role="tabpanel" id="p-design" aria-labelledby="t-design" hidden>
+              <h3>Piping design</h3>
+              <p>I develop piping layouts and 3D models with constructability, accessibility, and equipment connections in mind. I interpret engineering drawings, build piping arrangements, model components, and prepare technical drawings that support project execution.</p>
+              <ul class="acts">
+                <li>3D modeling</li><li>Layout development</li><li>Isometric drawing</li><li>General arrangement (GA)</li><li>Equipment and pipe support modeling</li><li>P&amp;ID interpretation</li>
+              </ul>
+              <div class="shots">
+                <figure class="shot"><button type="button" data-zoom="assets/design-3d.jpg" data-alt="3D piping model around process equipment"><img src="assets/design-3d.jpg" alt="3D piping model around process equipment" loading="lazy"></button><figcaption>3D piping model</figcaption></figure>
+                <figure class="shot"><button type="button" data-zoom="assets/design-iso.jpg" data-alt="Piping isometric drawing with bill of material"><img src="assets/design-iso.jpg" alt="Piping isometric drawing with bill of material" loading="lazy"></button><figcaption>Isometric drawing</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="panel" role="tabpanel" id="p-material" aria-labelledby="t-material" hidden>
+              <h3>Piping material</h3>
+              <p>I work with piping materials, specifications, and component selection so that each line suits its operating conditions and the applicable standards. That includes identifying components, reviewing material specifications, understanding piping classes, and preparing material requirements.</p>
+              <ul class="acts">
+                <li>Material selection</li><li>Component identification</li><li>Piping class and specification</li><li>Bill of materials (BOM)</li><li>Material take-off (MTO)</li><li>Material standard and code review</li>
+              </ul>
+              <div class="shots">
+                <figure class="shot"><button type="button" data-zoom="assets/material-class.jpg" data-alt="Piping class index listing pipe, flange, fitting, and valve materials by design condition"><img src="assets/material-class.jpg" alt="Piping class index by design condition" loading="lazy"></button><figcaption>Piping class index</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="panel" role="tabpanel" id="p-inspection" aria-labelledby="t-inspection" hidden>
+              <h3>Piping inspection</h3>
+              <p>I study inspection practice to keep piping reliable through fabrication, installation, and operation. My work covers reviewing inspection documents, understanding inspection procedures, evaluating piping condition, and doing technical assessments against engineering codes.</p>
+              <ul class="acts">
+                <li>Visual inspection</li><li>Dimensional inspection</li><li>Wall thickness assessment</li><li>ITP review</li><li>Material verification</li><li>Risk ranking</li>
+              </ul>
+              <div class="shots">
+                <figure class="shot"><button type="button" data-zoom="assets/inspection-field.jpg" data-alt="Taking a wall thickness reading on a pipe with a handheld gauge"><img src="assets/inspection-field.jpg" alt="Taking a wall thickness reading on a pipe" loading="lazy"></button><figcaption>Wall thickness reading</figcaption></figure>
+                <figure class="shot"><button type="button" data-zoom="assets/inspection-risk.jpg" data-alt="Risk ranking matrix of probability against consequence for one line"><img src="assets/inspection-risk.jpg" alt="Risk ranking matrix for one line" loading="lazy"></button><figcaption>Risk ranking matrix</figcaption></figure>
+                <figure class="shot"><button type="button" data-zoom="assets/inspection-consequence.jpg" data-alt="Consequence analysis table for five piping lines"><img src="assets/inspection-consequence.jpg" alt="Consequence analysis table" loading="lazy"></button><figcaption>Consequence analysis</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="panel" role="tabpanel" id="p-management" aria-labelledby="t-management" hidden>
+              <h3>Piping project management</h3>
+              <p>I built an integrated project plan for a piping job: work breakdown structure, productivity analysis, cost estimation, scheduling, and progress monitoring with an S-curve.</p>
+              <ul class="acts">
+                <li>Work breakdown structure (WBS)</li><li>Project scheduling</li><li>Productivity analysis</li><li>Cost estimation</li><li>Schedule analysis</li><li>S-curve development</li>
+              </ul>
+              <div class="shots">
+                <figure class="shot"><button type="button" data-zoom="assets/pm-schedule.jpg" data-alt="Activity schedule table with earliest start, latest start, and slack"><img src="assets/pm-schedule.jpg" alt="Activity schedule with earliest and latest start" loading="lazy"></button><figcaption>Activity schedule</figcaption></figure>
+                <figure class="shot"><button type="button" data-zoom="assets/pm-scurve.jpg" data-alt="Progress S-curve with a cost breakdown table"><img src="assets/pm-scurve.jpg" alt="Progress S-curve with cost table" loading="lazy"></button><figcaption>S-curve</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="experience">
+        <h2>Where I have worked</h2>
+
+        <article class="job">
+          <div class="meta">
+            <h3>PT Rekayasa Industri</h3>
+            <p>Piping and Pipeline Stress Engineer (internship)</p>
+            <p>Jakarta Selatan · Oct–Dec 2025</p>
+          </div>
+          <div>
+            <p class="small">Project: EPC Geothermal Salak 7 Development, Star Energy Geothermal Salak Pratama, Ltd.</p>
+            <ul>
+              <li>Reviewed and revised critical lines on P&amp;ID for the pipeline area (19 lines, 10 sheets) and the power plant area (118 lines, 7 sheets), so the critical line list matched stress analysis needs.</li>
+              <li>Compiled coordinate data from other teams and modeled pipelines for condensate drain pots across 3 areas.</li>
+              <li>Marked up 8 piping top-view drawings for the rock muffler area to decide support placement.</li>
+              <li>Built Caesar II models for 2 systems: the reinjection and scrubber areas.</li>
+              <li>Ran pipe stress analysis in Caesar II per ASME, API, and DNV for 5 areas, including load cases, flexibility, and support assessment.</li>
+              <li>Prepared pipe support load data for the pipeline area (3 sections) to support support selection.</li>
+            </ul>
+            <div class="shots">
+              <figure class="shot"><button type="button" data-zoom="assets/rekayasa-model.jpg" data-alt="Caesar II model of piping beside a 3D plant view"><img src="assets/rekayasa-model.jpg" alt="Caesar II model beside a 3D plant view" loading="lazy"></button><figcaption>Piping model and plant view</figcaption></figure>
+              <figure class="shot"><button type="button" data-zoom="assets/stress-report.jpg" data-alt="Caesar II model with a stress results table"><img src="assets/stress-report.jpg" alt="Caesar II model with stress results" loading="lazy"></button><figcaption>Stress results</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="meta">
+            <h3>Pamitra EPC Oil and Gas</h3>
+            <p>Piping Designer (internship)</p>
+            <p>Sidoarjo · Aug–Oct 2025</p>
+          </div>
+          <div>
+            <p class="small">Project: 4×10,000 kL tank, tank conversion, and supporting infrastructure at Terminal Stagen (AKR), plus procurement of pumps in 3 regions, for Pertamina MOR VII.</p>
+            <ul>
+              <li>Developed 3D plant models of 4 new tanks, 9 converted tanks, and 2 pumps, including piping, tank facilities, and placement of 212 pipe supports from existing support models.</li>
+              <li>Reviewed 9 general arrangement drawings for the jetty, converted tank, and new tank areas.</li>
+              <li>Reviewed technical drawings across 5 disciplines: civil, piping, electrical, mechanical, and process.</li>
+              <li>Revised 5 as-built drawings across mechanical, piping, and process disciplines.</li>
+              <li>Supported storage tank repair modeling, inspection documentation, and Caesar II analysis, including wind, seismic, and flange evaluation.</li>
+            </ul>
+            <div class="shots">
+              <figure class="shot"><button type="button" data-zoom="assets/pamitra-tanks.jpg" data-alt="3D model of a tank farm with piping"><img src="assets/pamitra-tanks.jpg" alt="3D model of a tank farm with piping" loading="lazy"></button><figcaption>Tank farm model</figcaption></figure>
+              <figure class="shot"><button type="button" data-zoom="assets/pamitra-tank-detail.jpg" data-alt="Close view of two storage tanks and their piping"><img src="assets/pamitra-tank-detail.jpg" alt="Close view of two storage tanks and piping" loading="lazy"></button><figcaption>Tank and piping detail</figcaption></figure>
+              <figure class="shot"><button type="button" data-zoom="assets/pamitra-pumps.jpg" data-alt="3D model of pump piping with supports"><img src="assets/pamitra-pumps.jpg" alt="3D model of pump piping with supports" loading="lazy"></button><figcaption>Pump piping</figcaption></figure>
+              <figure class="shot"><button type="button" data-zoom="assets/pamitra-caesar.jpg" data-alt="Caesar II model of a pipe run"><img src="assets/pamitra-caesar.jpg" alt="Caesar II model of a pipe run" loading="lazy"></button><figcaption>Caesar II analysis</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <div class="minor">
+          <div>
+            <h3>Laboratory of Piping Engineering</h3>
+            <p class="small">Grader · Surabaya · Jan–Aug 2025</p>
+            <p>Tracked tools and materials for lab practical sessions, recorded missing equipment, and wrote periodic inventory and condition reports.</p>
+          </div>
+          <div>
+            <h3>PPSDM Migas Cepu</h3>
+            <p class="small">Quality Control internship · Blora · Mar 2021</p>
+            <p>Sampled refinery production daily for a month and ran lab tests on Diesel (Solar) and Pertasol: density, flash point, distillation, viscosity, and pour point.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="thesis">
+        <h2>Thesis: heat transfer in an LNG vaporizer</h2>
+        <p>I studied how the intermediate fluid and the tube bundle geometry affect the heat transfer performance of an Intermediate Fluid Vaporizer (IFV), the equipment that turns LNG back into gas in a regasification terminal. The numerical study was built in Jupyter.</p>
+        <p class="small">Indonesian title: Studi Numerik Pengaruh Jenis Fluida Perantara dan Geometri Tube Bundle pada Kinerja Perpindahan Panas Intermediate Fluid Vaporizer (IFV)</p>
+      </section>
+
+      <section class="sec" id="more">
+        <h2>Tools, credentials, and activities</h2>
+        <div class="cols">
+          <div>
+            <h3 style="margin-bottom:1rem">Software and standards</h3>
+            <dl class="rows">
+              <div><dt>Design</dt><dd>AutoCAD, AutoCAD Plant 3D, Navisworks</dd></div>
+              <div><dt>Analysis</dt><dd>Caesar II, Pipe Data Pro, Salome, Jupyter</dd></div>
+              <div><dt>Office</dt><dd>Microsoft Word, Excel, PowerPoint</dd></div>
+              <div><dt>Codes</dt><dd>ASME B31.3, ASME, API, DNV</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 style="margin-bottom:1rem">Certificates and activities</h3>
+            <dl class="rows">
+              <div><dt>2026</dt><dd>Pipeline Inspector competency certificate, BNSP</dd></div>
+              <div><dt>2025</dt><dd>Student internship certificate, Pamitra EPC</dd></div>
+              <div><dt>2025</dt><dd>Participant, MEDCO UGM and Pipeline Design Competition (ITB)</dd></div>
+              <div><dt>2024</dt><dd>Organizing committee, 9th National Conference on Piping Engineering and Its Application (CPEAA)</dd></div>
+              <div><dt>2024</dt><dd>Participant, Mountain and Jungle Course training</dd></div>
+              <div><dt>2023</dt><dd>Best Staff, Information and Communication Department, Piping Engineering Student Association</dd></div>
+              <div><dt>2022</dt><dd>Volunteer, PPNS Mengajar (BEM PPNS)</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec contact" id="contact">
+        <h2>Let’s talk about a piping role</h2>
+        <p>I am available for Piping Engineer roles. Email is the fastest way to reach me, and my CV is ready to download.</p>
+        <p><a class="big" href="mailto:rulyafandi312@gmail.com">rulyafandi312@gmail.com</a></p>
+        <div class="btns" style="margin-top:1.4rem">
+          <a class="btn solid" href="assets/Ruly_Afandi-CV.pdf" download>Download CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/ruly-afandi" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>© <span id="yr">2026</span> Ruly Afandi · Surabaya, Indonesia</footer>
+</div>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+  <div class="frame">
+    <img id="lbImg" src="" alt="">
+    <div class="bar"><span id="lbCap" class="small"></span><button type="button" id="lbClose">Close</button></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function select(tab,focus){
+    tabs.forEach(function(t){
+      var on=t===tab;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(e.key==='Home')n=tabs[0];
+      if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();select(n,true)}
+    });
+  });
+
+  // lightbox
+  var lb=document.getElementById('lightbox'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-zoom]');
+    if(!b)return;
+    img.src=b.getAttribute('data-zoom');
+    img.alt=b.getAttribute('data-alt')||'';
+    cap.textContent=b.getAttribute('data-alt')||'';
+    if(lb.showModal)lb.showModal();else lb.setAttribute('open','');
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){lb.close()});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+
+  // rail progress and section nodes
+  var fill=document.getElementById('railFill'),rail=document.querySelector('.rail'),secs=[].slice.call(document.querySelectorAll('.sec'));
+  function update(){
+    if(!rail||rail.offsetParent===null)return;
+    var r=rail.getBoundingClientRect(),h=r.height;
+    var p=Math.min(Math.max(window.innerHeight*0.55-r.top,0),h);
+    fill.style.height=p+'px';
+    secs.forEach(function(s){
+      var top=s.getBoundingClientRect().top;
+      s.classList.toggle('on',top<window.innerHeight*0.6);
+    });
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
